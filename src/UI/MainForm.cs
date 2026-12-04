@@ -407,12 +407,11 @@ namespace Voltide.UI
                     // The card shows "--", dims, and draws no liquid instead.
                     target = a.Target;
                 }
-                else if (s.Reading.Sleeping || (s.Reading.Online && s.Reading.Charging))
+                else if (s.Reading.Sleeping || s.Reading.Online)
                 {
-                    // first sight of a device that is already asleep, or one that is
-                    // online and charging but reports no percentage (A5 Pro answers
-                    // 0xFF while charging): show the card empty, its text reads "--"
-                    // and the status line carries the real state.
+                    // 休眠，或在线却报不出电量（XInput 2.4G 接收器只回"有线"、
+                    // A5 Pro 充电时回 0xFF）：都建一张空卡，由状态行说明原因，
+                    // 而不是把已连接的设备静默丢弃。
                     target = 0f;
                 }
                 else
