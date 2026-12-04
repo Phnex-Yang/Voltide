@@ -51,6 +51,7 @@
 | 迈丛 MCHOSE | V9 Turbo+（耳机） | `3837:600A` | 64 字节，0xFF90 |
 | 迈丛 MCHOSE | V7 Pro | `3837:101D` | 64 字节 report 0x4D，命令 0x0900 |
 | 迈丛 MCHOSE | G87 V3（键盘） | `3837:1015` | 64 字节 report 0x4D，命令 0x0900 |
+| 迈丛 MCHOSE | G98 V2（键盘） | `41E4:2004` | 20 字节帧，与 K99 同协议，仅 USB 身份不同 |
 | 达尔优 DAREU | A950 AIR V2 | `260D:1175` | 64 字节，0xFF02 |
 | 雷柏 Rapoo | VT3S | `24AE:1411` | 19 字节，0xFF00 |
 | 雷柏 Rapoo | MK 系列组合接收器 | `24AE:1464` | 19 字节，0xFF00；型号不可知，显示为 Mouse |
