@@ -407,10 +407,12 @@ namespace Voltide.UI
                     // The card shows "--", dims, and draws no liquid instead.
                     target = a.Target;
                 }
-                else if (s.Reading.Sleeping)
+                else if (s.Reading.Sleeping || (s.Reading.Online && s.Reading.Charging))
                 {
-                    // first sight of a device that is already asleep: show the card
-                    // empty, its text reads "--" and the status says 设备休眠
+                    // first sight of a device that is already asleep, or one that is
+                    // online and charging but reports no percentage (A5 Pro answers
+                    // 0xFF while charging): show the card empty, its text reads "--"
+                    // and the status line carries the real state.
                     target = 0f;
                 }
                 else

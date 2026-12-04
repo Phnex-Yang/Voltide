@@ -127,6 +127,7 @@ namespace Voltide.Providers
                     r.Level = BatteryMath.FromPercent(level);
                     r.Online = true;
                     r.Charging = charging;
+                    r.ChargingKnown = true;   // 帧里的充电位是真实值，不是推定
                     r.Detail = "2.4G";
                 }
             }

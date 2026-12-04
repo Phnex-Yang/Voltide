@@ -26,7 +26,10 @@ namespace Voltide.Providers
     public class RapooProvider : IDeviceProvider
     {
         private const ushort VendorId = 0x24AE;
-        private const ushort ProductId = 0x1411;
+        private const ushort ProductId = 0x1411;   // VT3S
+        // MK 系列组合接收器：多个型号共用同一 PID，产品名统一是 "Rapoo Gaming Device"，
+        // 无法得知具体型号，因此按规则退回设备类别名。
+        private const ushort ComboPid = 0x1464;
         private const ushort VendorPage = 0xFF00;
         private const ushort VendorUsage = 0x0002;
         private const byte ReportId = 0x07;
@@ -60,9 +63,10 @@ namespace Voltide.Providers
                 DeviceInfo device = new DeviceInfo();
                 device.Id = "rapoo-" + hid.VendorId.ToString("X4") + ":" + hid.ProductId.ToString("X4");
                 device.Brand = "RAPOO";
-                device.Model = "VT3S";
-                device.ShortModel = "VT3S";
-                device.Name = "RAPOO VT3S";
+                string model = hid.ProductId == ProductId ? "VT3S" : "Mouse";
+            device.Model = model;
+                device.ShortModel = model;
+                device.Name = "RAPOO " + model;
                 device.Kind = DeviceKind.Mouse;
                 device.VendorId = hid.VendorId;
                 device.ProductId = hid.ProductId;
@@ -218,7 +222,7 @@ namespace Voltide.Providers
         {
             return hid != null &&
                 hid.VendorId == VendorId &&
-                hid.ProductId == ProductId &&
+                (hid.ProductId == ProductId || hid.ProductId == ComboPid) &&
                 hid.UsagePage == VendorPage &&
                 hid.Usage == VendorUsage &&
                 hid.InputReportLength >= PercentIndex + 1 &&
